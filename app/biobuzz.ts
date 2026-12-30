@@ -2,7 +2,13 @@ import * as THREE from 'three';
 import { bioTagTexture } from './biobuzz-tags';
 import RAPIER from '@dimforge/rapier3d-compat';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { driveImpulse, deadzone, turretStep, mecanumDemand } from './physics';
+import {
+  driveImpulse,
+  deadzone,
+  turretStep,
+  mecanumDemand,
+  isBrowserShortcut,
+} from './physics';
 import {
   FIELD_HALF as H,
   STEP as DT,
@@ -1306,6 +1312,7 @@ export class Biobuzz {
     if (r) this.setAim(p, key, r[key] + d * (key === 'power' ? 0.2 : 2));
   }
   keyDown = (event: KeyboardEvent) => {
+    if (isBrowserShortcut(event)) return;
     const el = event.target as HTMLElement;
     const tag = el.tagName?.toLowerCase();
     if (['select', 'textarea'].includes(tag) || el.isContentEditable) return;
