@@ -223,6 +223,26 @@ assert(P.gateReach(0, 0.4, 0) > 0.16);
 assert(P.controlOwnsKey('Space', false, true));
 assert(!P.controlOwnsKey('KeyF', false, true));
 assert(P.controlOwnsKey('KeyF', true, false));
+for (const modifier of ['ctrlKey', 'metaKey', 'altKey']) {
+  assert(P.isBrowserShortcut({ [modifier]: true }));
+  const intake = s.s.intake;
+  let prevented = false;
+  for (const code of ['KeyR', 'KeyF'])
+    s.keydown({
+      code,
+      [modifier]: true,
+      target: null,
+      repeat: false,
+      defaultPrevented: false,
+      preventDefault() {
+        prevented = true;
+      },
+    });
+  assert(!prevented, `${modifier} shortcuts must reach the browser`);
+  assert.equal(s.s.intake, intake, `${modifier}+R must not toggle intake`);
+  assert.equal(s.keys.size, 0, `${modifier} shortcuts must not drive`);
+}
+assert(!P.isBrowserShortcut({ ctrlKey: false, metaKey: false, altKey: false }));
 assert(P.shotRange(8, 45) > P.shotRange(5, 45));
 assert.equal(P.shotRange(3, 25), null);
 const movingShot = P.manualLaunch(6, 55, 0, { x: 1, z: 0.5 }),

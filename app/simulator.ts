@@ -22,6 +22,7 @@ import {
   manualLaunch,
   shotRange,
   controlOwnsKey,
+  isBrowserShortcut,
   basePoints,
 } from './physics';
 export type ScoreDetail = {
@@ -1215,7 +1216,7 @@ export class Simulator {
     else this.keys.delete(k);
   }
   keydown(e: KeyboardEvent) {
-    if (e.defaultPrevented) return;
+    if (e.defaultPrevented || isBrowserShortcut(e)) return;
     const target = e.target as HTMLElement;
     if (
       target?.closest('button, summary, a[href], [role="button"]') &&

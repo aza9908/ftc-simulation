@@ -138,6 +138,15 @@ export function controlOwnsKey(
   );
 }
 
+/** Ctrl, Cmd and Alt combinations are browser shortcuts, never driver controls. */
+export function isBrowserShortcut(event: {
+  ctrlKey?: boolean;
+  metaKey?: boolean;
+  altKey?: boolean;
+}) {
+  return !!(event.ctrlKey || event.metaKey || event.altKey);
+}
+
 export type Vector = { x: number; y: number; z: number };
 // Approximate foam-ball aerodynamic coefficient: rho=1.225 kg/m³, Cd=0.47,
 // diameter=0.127 m, mass=0.065 kg. Requires calibration against a real artifact.
